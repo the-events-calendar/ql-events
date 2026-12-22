@@ -9,6 +9,7 @@
 namespace WPGraphQL\QL_Events;
 
 use Tribe__Events__Main as Main;
+use WP_Post;
 
 /**
  * Class Core_Schema_Filters
@@ -126,13 +127,27 @@ class Core_Schema_Filters {
 	 * @return bool
 	 */
 	public static function is_cpt_private( $is_private, $model_name, $data, $visibility, $owner, $current_user ) {
-		$post_type      = get_post_type( $data->ID );
-		$tec_post_types = [ Main::POSTTYPE, Main::ORGANIZER_POST_TYPE, Main::VENUE_POST_TYPE ];
-
-		if ( in_array( $post_type, $tec_post_types, true ) ) {
-			return false;
+		if ( ! $data instanceof WP_Post ) {
+			return $is_private;
 		}
 
-		return $is_private;
+		$tec_post_types = [ Main::POSTTYPE, Main::ORGANIZER_POST_TYPE, Main::VENUE_POST_TYPE ];
+
+		if ( ! in_array( $data->post_type, $tec_post_types, true ) ) {
+			return $is_private;
+		}
+
+		/*
+		 * Venues and organizers are not public post types without Events Calendar Pro, so WPGraphQL
+		 * treats even their published posts as private. Only a publicly visible status may lift that;
+		 * any other status keeps WPGraphQL's capability-based decision.
+		 */
+		$status_object = get_post_status_object( $data->post_status );
+
+		if ( ! $status_object || ! $status_object->public ) {
+			return $is_private;
+		}
+
+		return false;
 	}
 }
