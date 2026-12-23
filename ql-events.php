@@ -3,7 +3,7 @@
  * Plugin Name: QL Events
  * Plugin URI: https://github.com/the-events-calendar/ql-events
  * Description: Adds The Events Calendar Functionality to WPGraphQL schema.
- * Version: 0.3.2
+ * Version: 0.3.3
  * Requires at least: 6.7
  * Requires PHP: 7.4
  * Requires Plugins: the-events-calendar, event-tickets, wp-graphql
@@ -28,7 +28,7 @@ defined( 'ABSPATH' ) || exit;
 function constants() {
 	// Plugin version.
 	if ( ! defined( 'QL_EVENTS_VERSION' ) ) {
-		define( 'QL_EVENTS_VERSION', '0.3.2' );
+		define( 'QL_EVENTS_VERSION', '0.3.3' );
 	}
 	// Plugin Folder Path.
 	if ( ! defined( 'QL_EVENTS_PLUGIN_DIR' ) ) {

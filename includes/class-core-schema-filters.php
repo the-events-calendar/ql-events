@@ -116,6 +116,7 @@ class Core_Schema_Filters {
 	 * Filter to determine if the data should be considered private or not
 	 *
 	 * @since 0.1.0
+	 * @since 0.3.3 Only posts with a public status are made visible.
 	 *
 	 * @param boolean     $is_private   Whether the model is private.
 	 * @param string      $model_name   Name of the model the filter is currently being executed in.

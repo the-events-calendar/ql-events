@@ -4,7 +4,7 @@ Tags: GraphQL, TEC, WPGraphQL, Events, Tickets
 Requires at least: 6.7
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.3.2
+Stable tag: 0.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Maintained at: https://github.com/the-events-calendar/ql-events
@@ -13,6 +13,9 @@ Maintained at: https://github.com/the-events-calendar/ql-events
 Adds The Events Calendar and Event Tickets functionality to the WPGraphQL schema.
 
 == Changelog ==
+
+= 0.3.3 =
+* Security: Strengthened security around the visibility of events, venues, and organizers in GraphQL queries.
 
 = 0.3.2 =
 * Security: Strengthened security around the GraphQL attendee mutations.
