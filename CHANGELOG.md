@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.3](https://github.com/the-events-calendar/ql-events/tree/0.3.3) (2026-12-23)
+
+[Full Changelog](https://github.com/the-events-calendar/ql-events/compare/0.3.2...0.3.3)
+
+**Security:**
+
+- Strengthened security around the visibility of events, venues, and organizers in GraphQL queries.
+
 ## [0.3.2](https://github.com/the-events-calendar/ql-events/tree/0.3.2) (2026-04-23)
 
 [Full Changelog](https://github.com/the-events-calendar/ql-events/compare/0.3.1...0.3.2)

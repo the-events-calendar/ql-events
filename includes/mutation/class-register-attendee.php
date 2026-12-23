@@ -144,8 +144,8 @@ class Register_Attendee {
 		 */
 		return function( $input, AppContext $context, ResolveInfo $info ) {
 			// Get input.
-			$ticket_id         = Utils::get_database_id_from_id( $input['ticketId'] );
-			$post_id           = Utils::get_database_id_from_id( $input['eventId'] );
+			$ticket_id = Utils::get_database_id_from_id( $input['ticketId'] );
+			$post_id   = Utils::get_database_id_from_id( $input['eventId'] );
 
 			$can_register = is_user_logged_in() && current_user_can( 'edit_post', $post_id );
 			/**
