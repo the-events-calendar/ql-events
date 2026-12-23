@@ -150,7 +150,7 @@ class Update_Attendee extends Register_Attendee {
 			$attendee_event_key = defined( $provider_class . '::ATTENDEE_EVENT_KEY' )
 				? (string) constant( $provider_class . '::ATTENDEE_EVENT_KEY' )
 				: '';
-			$event_id = $attendee_event_key
+			$event_id           = $attendee_event_key
 				? (int) get_post_meta( $attendee_id, $attendee_event_key, true )
 				: 0;
 
