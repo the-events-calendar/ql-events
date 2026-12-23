@@ -4,13 +4,16 @@ on:
   release:
     types: [ published ]
 
+permissions:
+  contents: write
+
 jobs:
   tag:
     name: Package new release
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -25,12 +28,12 @@ jobs:
           mkdir plugin-build
           composer archive -vvv --format=zip --file="plugin-build/ql-events"
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ql-events
           path: plugin-build/ql-events.zip
       - name: Upload release asset
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v3
         with:
           files: plugin-build/ql-events.zip
         env:
